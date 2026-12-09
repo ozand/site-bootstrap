@@ -2,8 +2,8 @@
 
 Built from the [site-bootstrap](https://github.com/ozand/site-bootstrap) template.
 
-- **Stack:** Astro 7, React 19, TypeScript, Tailwind CSS, shadcn/ui
-- **CMS:** Keystatic private editor profile — edits content files in git; not part of the public static artifact
+- **Stack:** Astro 5, React 19, TypeScript, Tailwind CSS, shadcn/ui
+- **Editing:** GitHub/local file edits, with an optional local Keystatic profile; not part of the public static artifact
 - **Data:** no database; all content is Markdoc in `src/content/`
 
 ## Develop
@@ -15,20 +15,21 @@ npm run verify    # type check + lint
 npm run build     # static production artifact under dist/ for Nginx/CDN
 ```
 
-The template commits an npm lockfile (lockfile v3) and declares Node.js 22.12+ and npm 9.6.5+ as minimum versions. Use `npm ci` for clean, reproducible installs; it fails when the
+The template commits an npm lockfile (lockfile v3) and supports Node.js 18+
+with npm 9+. Use `npm ci` for clean, reproducible installs; it fails when the
 lockfile and `package.json` drift. If dependencies are intentionally changed,
 regenerate the lockfile with npm and commit both files together.
 
 ## Editor profile
 
 The default `astro.config.mjs` is the public static profile and deliberately
-omits the Keystatic integration. When a private Keystatic editor host is needed,
-use the separate `astro.config.editor.mjs` with `npm run dev:editor` or
-`npm run build:editor`. Before using GitHub mode, change `keystatic.config.ts`
-from local storage to the documented GitHub storage block and provide the
-`KEYSTATIC_*` values through the private host environment. This on-demand Node
-profile is not a public deployment artifact and must remain on the private
-editor/build host.
+omits the Keystatic integration. For optional local Keystatic editing, use the
+separate `astro.config.editor.mjs` with `npm run dev:editor` or
+`npm run build:editor`; keep `keystatic.config.ts` in `local` storage mode. GitHub
+pull requests and regular file edits are the shared/reviewed workflow. A hosted
+Keystatic editor, GitHub storage/OAuth setup, and private editor host are outside
+the supported template model and require a separate decision. This local Node
+profile is not a public deployment artifact.
 
 ## Content
 

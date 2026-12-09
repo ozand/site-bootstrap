@@ -1,9 +1,11 @@
 # Хостинг
 
-Целевая архитектура разделяет приватное редактирование, сборку и публичную
-публикацию: Keystatic работает в GitHub-режиме на приватном editor host,
-сборка выполняется на локальном Docker/CI host, а публичный VPS обслуживает
-только проверенный статический релиз через Nginx. Подробности — в
+Целевая архитектура разделяет GitHub-редактирование, сборку и публичную
+публикацию: совместные правки проходят через GitHub и Pull Request, личные
+правки можно делать локально. Keystatic доступен только как опциональный
+локальный профиль; hosted/private editor service не входит в поддерживаемую
+модель. Сборка выполняется отдельно, а публичный VPS обслуживает только
+проверенный статический релиз через Nginx. Подробности — в
 [архитектурном контракте](../architecture/separated-static-site.md).
 
 ## Другие провайдеры
@@ -18,11 +20,11 @@ npx astro add vercel     # заменит адаптер
 vercel --prod            # или подключите репозиторий в дашборде Vercel
 ```
 
-Подробно + настройка Keystatic (GitHub-режим, env-переменные): `hosting/vercel/README.md`.
+Provider-specific hosting does not imply a supported hosted Keystatic editor. Keep content editing in GitHub or local files.
 
 ## Netlify / Cloudflare
 
-Аналогично: `npx astro add netlify` или `npx astro add cloudflare`. Keystatic — так же в GitHub-режиме.
+Аналогично: `npx astro add netlify` или `npx astro add cloudflare`. Это изменяет hosting adapter, но не включает hosted Keystatic editing.
 
 ## VPS
 
@@ -42,8 +44,7 @@ docker compose up -d --build
 
 ## Важно про Keystatic и публичную публикацию
 
-- Keystatic не размещается на публичном VPS; редактор работает на приватном
-  editor host в `github`-режиме и отправляет изменения в GitHub.
+- Keystatic не размещается на публичном VPS или приватном editor host. Для личных правок можно запустить локальный профиль в `local`-режиме; совместная работа идёт через GitHub.
 - Публичный VPS не выполняет Node/SSR, не предоставляет `/keystatic` и не
   хранит runtime-базу данных.
 - `local`-режим остаётся вариантом локальной разработки/непубликуемого

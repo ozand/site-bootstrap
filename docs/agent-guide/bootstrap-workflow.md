@@ -36,8 +36,7 @@ npm run dev      # then:
 curl -I http://localhost:4321/          # 200
 curl -I http://localhost:4321/blog      # 200
 # Public static profile: inspect dist/ with a static server; do not expect /keystatic.
-# Private editor profile (separate host): npm run dev:editor, then:
-curl -I http://localhost:4321/keystatic # 200 (editor profile only)
+# Optional local editor profile: npm run dev:editor, then inspect /keystatic locally.
 ```
 
 Do not proceed to customization on a red baseline. A broken scaffold is a bug in site-bootstrap — fix it in the template, re-scaffold, and record the lesson in `kb/lessons/`.
@@ -57,8 +56,8 @@ Rules: the generated site's `AGENTS.md` is the contract. Verify after every stru
 
 1. Create the GitHub repo and push (ask the owner for org/visibility if unknown).
 2. Pick hosting with the owner: Vercel (`hosting/vercel/README.md`) or VPS (`hosting/vps/README.md`).
-3. If CMS editing on production is required → switch Keystatic to `github` storage, set `KEYSTATIC_*` env vars.
-4. Smoke-test production: serve the public `dist/` artifact and verify `/` and representative static routes return 200. Do not open `/keystatic` on the public artifact; test it only on the separate private editor profile if enabled.
+3. Use GitHub pull requests or local file edits for content. If the optional local Keystatic profile is useful, keep its storage in `local` mode; do not treat it as a hosted editor service.
+4. Smoke-test production: serve the public `dist/` artifact and verify `/` and representative static routes return 200. Do not expect `/keystatic` in the public artifact; inspect it only in the optional local editor profile.
 
 ## Phase 5 — Handover
 
@@ -68,13 +67,14 @@ revision, locked build checks, static artifact/release identity, publication and
 health result, rollback state, unverified checks, owner, and residual risks.
 
 The public VPS serves only the accepted static artifact through Nginx. It does not
-serve `/keystatic` or run public Node/SSR; Keystatic belongs on the private editor
-host. Do not include credentials, tokens, cookies, private URLs, customer data, or
-runtime payloads in the handoff.
+serve `/keystatic` or run public Node/SSR. The optional local Keystatic profile is a
+file-editing tool, not a hosted service or authentication boundary. Do not include
+credentials, tokens, cookies, private URLs, customer data, or runtime payloads in the
+handoff.
 
 Report to the owner:
 - repo URL and public static hosting URL;
-- private editor-host URL/status only when authorized (never publish credentials);
+- optional local editor profile status only when relevant (never publish credentials);
 - what was customized (content versus code/design files);
 - verification evidence (`npm ci`, verify/build output, artifact digest, route/health statuses);
 - publication/current pointer and rollback status;
