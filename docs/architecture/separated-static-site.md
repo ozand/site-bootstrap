@@ -5,14 +5,14 @@
 
 ## Decision
 
-GitHub is the sole source of truth for site code and content. The deployment
-pipeline has four deliberately separated responsibilities:
+GitHub is the sole source of truth for site code and content. The deployment pipeline separates three deployment responsibilities from
+local content editing:
 
 1. **GitHub repository** — stores reviewed source, Markdoc/content files,
    configuration, and versioned release history.
-2. **Private editor host** — runs Keystatic in **GitHub storage mode** for
-   authorized content editing. It may be a local workstation or private network
-   host; it is not a public serving host. Keystatic changes become GitHub commits.
+2. **Local editing** — personal edits use regular file editors or the optional
+   Keystatic local profile. Shared/reviewed changes use GitHub and pull requests.
+   A hosted/private Keystatic editor service is not supported by this architecture.
 3. **Build host** — a local Docker or CI environment checks out a selected GitHub
    revision, runs `npm ci`, `npm run verify`, and `npm run build`, and emits the
    resulting static `dist/` artifact. The build input is the selected source
@@ -31,17 +31,14 @@ is not public until the build and promotion checks for its release complete.
 | Component | Owns | Must not own |
 | --- | --- | --- |
 | GitHub | source, review, history, release identity | runtime secrets or mutable public state |
-| Private editor host | authorized Keystatic GitHub-mode editing | public traffic or the production artifact |
+| Local editor | personal working-copy edits | hosted editing, public traffic, or the production artifact |
 | Build host | locked install, verification, static build, artifact digest | source-of-truth content edits or public serving |
 | Public VPS/Nginx | static files, active pointer, HTTP/TLS delivery | Node/Keystatic runtime, database, source checkout, editing |
 
-The editor host's network restriction, reverse-proxy ACL, and GitHub authorization
-are separate controls. This document does not select a Tailscale/VPN product or
-implement authentication; each deployment must name its enforcement point and
-allowed principals before acceptance. The template's editor profile and
-`KEYSTATIC_*` placeholders are configuration guidance only: they do not prove
-OAuth, session, role, or GitHub write behavior without an authorized
-non-production test.
+The optional local Keystatic profile is a file-editing tool, not an identity or
+access-control boundary. GitHub's repository permissions and review workflow
+control shared changes. Hosted Keystatic, OAuth setup, and remote editor access
+are outside this decision and require a separate product/access-model decision.
 
 ## Build and artifact contract
 
@@ -57,7 +54,7 @@ A release build must identify:
 The artifact contains the public static output only. It must not contain
 credentials, cookies, tokens, private payloads, editor session state, editor
 configuration, or a source checkout. A missing or failed check blocks promotion.
-The private editor host is a separate runtime and is not bundled into `dist/`.
+The optional local editor profile is not bundled into `dist/` and is not a deployment target.
 
 ## Release, promotion, and rollback
 
@@ -81,8 +78,8 @@ runtime database. The public deployment has no runtime database at all.
 
 ## In scope for this decision
 
-- source/editor/build/public-host responsibilities;
-- GitHub source-of-truth and private Keystatic GitHub-mode editing;
+- source/build/public-host responsibilities and the local editing boundary;
+- GitHub source-of-truth and pull-request-based shared editing;
 - locked verification and static `dist/` artifact boundary;
 - versioned release directories, active pointer, promotion, health checks, and
   rollback ownership;
@@ -99,7 +96,6 @@ implementation slices:
 - **#36** — configure Nginx to serve only the active static release;
 - **#37** — trigger build/promotion from an approved GitHub commit flow;
 - **#38** — implement static-release rollback;
-- **#39** — configure the private Keystatic GitHub-mode editor host;
 - **#40** — update generated-site handover documentation.
 
 Authentication, network/Tailscale policy, proxy ACLs, provider credentials, and
@@ -108,6 +104,6 @@ follow-up may infer those controls from this ADR or from an HTTP status alone.
 
 ## Revisit triggers
 
-Revisit this decision if public editing is required, runtime/user-generated data
-is introduced, a provider requires server-rendered public routes, GitHub ceases to
+Revisit this decision if hosted editing is explicitly selected, runtime/user-generated
+data is introduced, a provider requires server-rendered public routes, GitHub ceases to
 be the content source of truth, or release retention/rollback requirements change.

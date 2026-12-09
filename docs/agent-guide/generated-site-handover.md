@@ -7,8 +7,8 @@ static release. It follows the [separated static-site architecture](../architect
 
 - **GitHub** is the source of truth for code, content, configuration, review, and
   release identity.
-- The **private editor host** runs Keystatic in GitHub storage mode for authorized
-  content edits. It is not the public website.
+- Content edits use GitHub pull requests or local file editing. The optional
+  local Keystatic profile is not a hosted service or the public website.
 - The **build host** checks out the selected GitHub revision and runs the locked
   install, verification, and static build pipeline.
 - The **public VPS** receives only the verified static artifact; Nginx serves the
@@ -21,8 +21,8 @@ payloads in Git, artifacts, handoff notes, or issue comments.
 
 Use this path for copy, posts, settings, and other content-only changes:
 
-1. On the private editor host, use Keystatic with GitHub storage mode, or make a
-   reviewed direct file edit in the repository. Keep the schema contract intact.
+1. Make a reviewed change through GitHub or local file editing; optionally use
+   the local Keystatic profile with `local` storage. Keep the schema contract intact.
 2. Review the resulting GitHub commit and confirm content scope only. Do not mix
    unrelated code/design changes into the same handoff.
 3. The build host checks out that commit and runs `npm ci`, `npm run verify`, and
