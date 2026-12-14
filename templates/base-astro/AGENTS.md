@@ -7,8 +7,8 @@ Site built from the **site-bootstrap** template: Astro 7 + React 19 + TypeScript
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Static-profile dev server at `http://localhost:4321` |
-| `npm run dev:editor` | Private editor dev server using `astro.config.editor.mjs` |
-| `npm run build:editor` | Private editor build using `astro.config.editor.mjs` |
+| `npm run dev:editor` | Optional local Keystatic editor using `astro.config.editor.mjs` |
+| `npm run build:editor` | Build the optional local Keystatic profile |
 | `npm run verify` | astro check + eslint. Run before every commit |
 | `npm run build` | Production build. Run after structural changes |
 | `npm run preview` | Preview production build |
@@ -27,10 +27,10 @@ Validate with `npx @google/design.md lint DESIGN.md` (on-demand, not a project d
 
 ## 3. Architecture rules
 
-1. **Content = files in git.** Blog posts are Markdoc (`.mdoc`) files in `src/content/posts/`. Humans edit via the private Keystatic editor profile; agents edit files directly. Both produce commits — same substrate.
+1. **Content = files in git.** Blog posts are Markdoc (`.mdoc`) files in `src/content/posts/`. Humans edit through GitHub or local files; the optional local Keystatic profile is a file-editing tool. Agents edit files directly. All changes use the same git substrate.
 2. **Schema sync (CRITICAL):** `keystatic.config.ts` (CMS fields) and `src/content.config.ts` (Zod schema) describe the same files. Any field change goes to BOTH files in the same commit.
 3. **No database.** Do not add Supabase/Postgres/ORM. If persistent state is genuinely needed, raise it with the owner first — it is an architecture change.
-4. **Prefer static:** `.astro` for pages/layouts, React (`.tsx`) only for interactive islands. Use `client:load`/`client:visible`; avoid `client:only` unless the component cannot render on the server. The public profile is static; keep editor-only routes in the separate private editor profile.
+4. **Prefer static:** `.astro` for pages/layouts, React (`.tsx`) only for interactive islands. Use `client:load`/`client:visible`; avoid `client:only` unless the component cannot render on the server. The public profile is static; editor routes exist only in the optional local profile, not as a hosted service.
 5. **Routing:** file-based only. No client-side routers. Links are plain `<a>`.
 6. **UI:** reuse `src/components/ui/` (shadcn). Add new shadcn components via `npx shadcn@latest add <name>`, do not hand-roll primitives.
 7. **Styling:** Tailwind utility classes + CSS variables from `src/styles/globals.css`. No new CSS files without reason.
@@ -59,15 +59,12 @@ The public build profile uses Astro `output: 'static'` and emits files under
 server runtime or the Keystatic editor surface. The public static config also
 omits the Keystatic integration so its server routes cannot enter the artifact.
 
-Keystatic is a separate private editor/build-host concern. If `/keystatic` must
-run on-demand, use `astro.config.editor.mjs` with `npm run dev:editor` or
-`npm run build:editor`; do not treat the public static artifact as an editor
-host. For hosted editing, explicitly switch `keystatic.config.ts` from `local`
-to the documented `github` storage block and keep `KEYSTATIC_*` values in the
-private host environment only (see `.env.example`), never in source or the
-public artifact. Config guidance and route reachability do not prove GitHub
-OAuth, authentication, authorization, or write behavior; those require a
-separate authorized non-production test.
+Keystatic is optional and local-only. To edit through its UI, use
+`astro.config.editor.mjs` with `npm run dev:editor`; keep `keystatic.config.ts`
+in its default `local` storage mode. GitHub is the shared editing and review
+workflow. A hosted Keystatic service, including GitHub storage/OAuth, is outside
+the supported template model and requires a separate product and access-model
+decision. Do not treat the public static artifact as an editor host.
 Platform-specific configuration belongs in the site-bootstrap `hosting/` guidance.
 
 ## 7. Skills

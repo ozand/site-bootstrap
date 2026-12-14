@@ -15,26 +15,26 @@ Sites built from this template store ALL content as files in git (Markdoc + JSON
 
 ## ADR-002: Keystatic as CMS
 
-**Date:** 2026-08-27 · **Status:** accepted
+**Date:** 2026-08-27 · **Status:** accepted for optional local editing; the original hosted editing option is superseded by the GitHub and local editing model ([#98](https://github.com/ozand/site-bootstrap/issues/98)).
 
 **Why over alternatives:**
 - Git-based: edits are commits; source of truth stays in the repo (Sanity/Contentful move content out of git → breaks the agent model).
-- Astro-first integration (`@keystatic/astro`), admin ships inside the site at `/keystatic`.
+- Astro-first integration (`@keystatic/astro`), with `/keystatic` available only in the optional local editor profile, not in the public artifact.
 - TypeScript config (`keystatic.config.ts`) lives next to the Zod schema — one repo, one contract.
-- Two storage modes cover all hosting: `local` (dev/VPS), `github` (serverless prod).
+- The optional profile uses `local` storage and writes to the working copy. GitHub edits and pull requests operate on repository files directly; they do not require Keystatic `github` storage or OAuth.
 
 **Trade-off:** schema is defined twice (Keystatic fields + Zod). Mitigation: the sync rule is pinned in every AGENTS.md/CLAUDE.md, and both files carry a header comment pointing at each other.
 
-## ADR-003: Node adapter for the private editor/build path; static public publication
+## ADR-003: Node adapter for the optional local editor; static public publication
 
 **Date:** 2026-08-27 · **Status:** accepted, superseded for public deployment by [the separated static-site architecture](./separated-static-site.md)
 
 The template's public profile uses Astro `output: 'static'` and emits static
 `dist/` output for Nginx/CDN publication. This does not include a Node server
-entrypoint or a public Keystatic runtime. A private/local Keystatic editor host
-may use the template's separately documented `astro.config.editor.mjs` profile
-with an on-demand adapter and storage mode; that editor profile is intentionally
-outside the public artifact.
+entrypoint or a public Keystatic runtime. The optional local Keystatic profile
+uses `astro.config.editor.mjs` and local storage for personal file editing; it is
+intentionally outside the public artifact. Hosted Keystatic editing and GitHub
+storage/OAuth are not part of the supported model and require a separate decision.
 
 **Why:** GitHub remains the source of truth while editing is isolated from public
 serving. A local Docker/CI build host runs the locked verification/build pipeline,

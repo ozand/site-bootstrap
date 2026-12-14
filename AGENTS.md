@@ -17,10 +17,10 @@ node scripts/create-site.mjs --name <site-name> --domain <domain> --target <path
 cd <path>
 npm install
 npm run verify        # must pass before first commit is pushed
-npm run dev           # manual smoke: / and /keystatic respond
+npm run dev           # public profile smoke: / and /blog respond
 ```
 
-Full protocol: `docs/agent-guide/bootstrap-workflow.md`.
+Full protocol: [bootstrap workflow](docs/agent-guide/bootstrap-workflow.md), including the optional local editor smoke check.
 
 ## 3. Rules for modifying the template
 
@@ -28,7 +28,7 @@ Full protocol: `docs/agent-guide/bootstrap-workflow.md`.
 2. **Placeholders:** `__SITE_NAME__` and `__SITE_DOMAIN__` are replaced by the scaffolder. Never rename them without updating `scripts/create-site.mjs`.
 3. **Keep Keystatic and Zod schemas in sync.** `keystatic.config.ts` (CMS fields) and `src/content.config.ts` (Astro collection schema) describe the same files. A field added to one MUST be added to the other.
 4. **No databases.** Sites are git-only. Do not add Supabase/Postgres/etc. to the template. If a specific site needs a DB, that is a per-site decision made outside this repo.
-5. **No provider lock-in.** Default adapter is `@astrojs/node`. Platform-specific config belongs in `hosting/<platform>/`, not in the template.
+5. **No provider lock-in.** The default public build is static. Platform-specific config belongs in `hosting/<platform>/`, not in the template.
 6. **Versions:** dependency versions in `templates/base-astro/package.json` are ranges. When bumping majors, re-verify the scaffold end-to-end.
 
 ## 4. Rules for skills

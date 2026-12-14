@@ -11,7 +11,7 @@ the target public deployment contract; see
 
 ## Historical Node/Docker baseline (not public target)
 
-The generated site includes a committed npm lockfile. If a private editor/build
+The generated site includes a committed npm lockfile. If an isolated build
 fixture or a follow-up compatibility test needs the current baseline, copy
 `Dockerfile` and `docker-compose.yml` from this folder into the site root, then
 build with the strict lockfile contract used by CI and local verification:
@@ -27,8 +27,7 @@ regenerate both with npm when dependencies change. The image build runs
 
 This historical baseline listens on `127.0.0.1:4321`; it is not a public
 Node deployment. The target static publication uses Nginx directly against the
-versioned release directory. TLS and any private editor-host access policy are
-separate deployment decisions.
+versioned release directory. TLS is configured separately.
 
 ## Static public release contract
 
@@ -97,7 +96,7 @@ The following Node/systemd and Keystatic notes are historical compatibility
 references only and are not the target public deployment:
 
 - `site.service` and `node dist/server/entry.mjs` belong to the old SSR baseline;
-- Keystatic GitHub-mode belongs on the private editor host, not the public VPS;
+- use GitHub or a local editor for content changes; hosted Keystatic is not supported;
 - the public VPS has no Node/SSR, Keystatic, source checkout, or database.
 ## TLS
 
