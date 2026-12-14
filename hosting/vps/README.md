@@ -97,7 +97,7 @@ The following Node/systemd and Keystatic notes are historical compatibility
 references only and are not the target public deployment:
 
 - `site.service` and `node dist/server/entry.mjs` belong to the old SSR baseline;
-- Keystatic GitHub-mode belongs on the private editor host, not the public VPS;
+- use GitHub or a local editor for content changes; hosted Keystatic is not supported;
 - the public VPS has no Node/SSR, Keystatic, source checkout, or database.
 ## TLS
 
