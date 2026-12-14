@@ -30,7 +30,7 @@ No production deployment, external font service, automatic token exporter, new U
 
 ## Consequences
 
-**Easier:** future sites start with a documented visual identity that matches their rendered baseline. **Harder:** a font asset increases distribution and license obligations; blue and dark-mode interactions demand contrast review and visual-regression testing. **Unchanged:** Git-only content, static public artifact and separate private editor, site-specific branding after scaffolding.
+**Easier:** future sites start with a documented visual identity that matches their rendered baseline. **Harder:** a font asset increases distribution and license obligations; blue and dark-mode interactions demand contrast review and visual-regression testing. **Unchanged:** Git-only content, static public artifact and optional local editor profile, site-specific branding after scaffolding.
 
 ## Alternatives Considered
 

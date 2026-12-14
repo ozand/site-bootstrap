@@ -8,8 +8,7 @@ import autoprefixer from 'autoprefixer';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 
-// Private editor profile. Keep this config off the public static build path.
-// Run it only on a private/local editor host when /keystatic is required.
+// Optional workstation-local editor profile. Do not deploy it to a host.
 export default defineConfig({
   output: 'server',
   site: 'https://__SITE_DOMAIN__',

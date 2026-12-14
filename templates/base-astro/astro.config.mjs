@@ -5,9 +5,8 @@ import markdoc from '@astrojs/markdoc';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 import sitemap from '@astrojs/sitemap';
-// Public profile: static files for Nginx/CDN publication. Keystatic is an
-// editor/build-host concern and is not part of the public static artifact.
-// Use the separate private editor profile when /keystatic must run on-demand.
+// Public profile: static files for Nginx/CDN publication, without Keystatic.
+// For optional workstation-local editing, use npm run dev:editor.
 export default defineConfig({
   output: 'static',
   site: 'https://__SITE_DOMAIN__',

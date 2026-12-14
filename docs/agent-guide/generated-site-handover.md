@@ -108,7 +108,7 @@ and [AYGA failure reporting](https://github.com/ozand/site-ayga/issues/64#issuec
 - A public HTTP failure is a **static host/release** issue; compare the release
   pointer and artifact before changing application code.
 - `/keystatic` absent from a public artifact is expected in the static profile. A
-  private editor-host check is separate and must not be used as public-site proof.
+  local editor check is separate and must not be used as public-site proof.
 
 ## Verification and report
 

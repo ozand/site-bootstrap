@@ -4,7 +4,7 @@
 **Date**: 2026-10-03
 **Authors**: site-bootstrap maintainers
 **Supersedes**: None
-**Related**: ADR-001 (Git-only content), ADR-002 (Keystatic), ADR-003 (public static/private editor), ADR-005 (blue/Inter visual contract)
+**Related**: ADR-001 (Git-only content), ADR-002 (Keystatic), ADR-003 (public static/local editor), ADR-005 (blue/Inter visual contract)
 
 ## Context
 
@@ -16,7 +16,7 @@ Official migration guides: [Astro 5→6](https://docs.astro.build/en/guides/upgr
 
 ## Decision
 
-Upgrade the canonical template first to Astro `7.3.5` and diagnose concrete compatibility failures in a disposable scaffold. Apply only the smallest evidenced package/config changes required for a working build. Preserve public static output and the distinct private Node editor profile, git/local content storage, schema parity, visual layout/blue-Inter contract, and Tailwind 3 where a supported compatibility path can be proven.
+Upgrade the canonical template first to Astro `7.3.5` and diagnose concrete compatibility failures in a disposable scaffold. Apply only the smallest evidenced package/config changes required for a working build. Preserve public static output and the distinct optional local-only Node editor profile, git/local content storage, schema parity, visual layout/blue-Inter contract, and Tailwind 3 where a supported compatibility path can be proven.
 
 ### What this IS
 
@@ -52,7 +52,7 @@ Read-only npm registry query facts and official source locators are summarized i
 ### What does not change
 
 - Git remains the only content store; no DB or provider lock-in.
-- Public output remains static and separate from the private Node/Keystatic editor profile.
+- Public output remains static and separate from the optional workstation-local Node/Keystatic editor profile.
 - Keystatic local storage default, content paths, schemas, and blue/Inter visual intent remain unless separate owner approval is obtained.
 
 ## Alternatives Considered
