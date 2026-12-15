@@ -14,7 +14,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} — __SITE_NAME__`} description={post.data.description}>
+<Layout title={`${post.data.title} — __SITE_NAME__`} description={post.data.description} articleHeadline={post.data.title}>
   <article class="prose mx-auto max-w-3xl">
     <h1 class="text-3xl font-bold tracking-tight">{post.data.title}</h1>
     {
