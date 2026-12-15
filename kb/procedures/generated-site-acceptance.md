@@ -137,6 +137,33 @@ result. A route returning HTTP 200 proves reachability only;
 it is not authentication or authorization evidence. Record optional checks as
 `pass`, `fail`, or `not_applicable` rather than silently treating absence as failure.
 
+### Keyboard and contrast smoke
+
+On the built homepage and one representative content page, use Tab and
+Shift+Tab to check order and visible focus. Activate a link with Enter and
+check its destination. Inspect accessible names in the browser accessibility
+panel. Check text contrast against the actual rendered background (at least
+4.5:1 for normal text), including interactive states in each shipped theme.
+Record route, theme, selector, observation, and expected behavior for failures;
+mark absent controls or themes not applicable. Lighthouse alone is not proof
+of keyboard usability or WCAG conformance.
+
+Starter reference (#102): Chrome on static `/` and `/blog/hello-world/`.
+Tab reached site name → Blog → About → Hello World on the home page and
+site name → Blog → About on the article. Shift+Tab returned to About or Blog
+respectively; Enter navigated to that link's destination. Accessible names
+matched the visible text. These results held in light and in dark (set `.dark`
+on `<html>`; OS preference alone does not switch this starter). No theme
+switch or form controls were present.
+
+Muted navigation and main text link contrast, respectively: 4.74:1 and
+19.80:1 in light, about 7.85:1 and 18.97:1 in dark. Chromium reported a 1px
+`auto` outline with computed color `#101010`. On the dark background
+`#0a0a0a`, the computed color pair is about 1.04:1: flag `header a:focus-visible`
+and `main a:focus-visible` for visual verification and a clearly distinguishable
+focus indicator. This computed-color check is not a pixel measurement of the
+browser's auto outline or a claim of WCAG conformance.
+
 ## Rollback / recovery
 
 Use the last known-good commit/image, restore the prior lockfile/configuration, and
