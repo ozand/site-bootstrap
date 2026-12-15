@@ -149,10 +149,20 @@ mark absent controls or themes not applicable. Lighthouse alone is not proof
 of keyboard usability or WCAG conformance.
 
 Starter reference (#102): Chrome on static `/` and `/blog/hello-world/`.
-Tab reached four and three named links respectively, with visible browser
-outlines. Observed link contrast on white: 4.74:1 (muted navigation) and
-19.80:1 (main text links). The OS dark preference left both pages light;
-no theme toggle or form controls were present on the tested routes.
+Tab reached site name → Blog → About → Hello World on the home page and
+site name → Blog → About on the article. Shift+Tab returned to About or Blog
+respectively; Enter navigated to that link's destination. Accessible names
+matched the visible text. These results held in light and in dark (set `.dark`
+on `<html>`; OS preference alone does not switch this starter). No theme
+switch or form controls were present.
+
+Muted navigation and main text link contrast, respectively: 4.74:1 and
+19.80:1 in light, about 7.85:1 and 18.97:1 in dark. Chromium reported a 1px
+`auto` outline with computed color `#101010`. On the dark background
+`#0a0a0a`, the computed color pair is about 1.04:1: flag `header a:focus-visible`
+and `main a:focus-visible` for visual verification and a clearly distinguishable
+focus indicator. This computed-color check is not a pixel measurement of the
+browser's auto outline or a claim of WCAG conformance.
 
 ## Rollback / recovery
 
