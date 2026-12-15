@@ -17,7 +17,7 @@ const articleJson = canonical && articleHeadline
       headline: articleHeadline,
       url: canonical,
       ...(description ? { description } : {}),
-    }).replace(/</g, '\u003c')
+    }).replace(/</g, '\\u003c')
   : undefined;
 ---
 
