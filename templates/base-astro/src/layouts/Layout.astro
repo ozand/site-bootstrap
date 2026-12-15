@@ -5,10 +5,20 @@ interface Props {
   title: string;
   description?: string;
   lang?: string;
+  articleHeadline?: string;
 }
 
-const { title, description = '', lang = 'en' } = Astro.props;
+const { title, description = '', lang = 'en', articleHeadline } = Astro.props;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const articleJson = canonical && articleHeadline
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: articleHeadline,
+      url: canonical,
+      ...(description ? { description } : {}),
+    }).replace(/</g, '\\u003c')
+  : undefined;
 ---
 
 <!doctype html>
@@ -20,6 +30,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     {canonical && <link rel="canonical" href={canonical} />}
+    {articleJson && <script is:inline type="application/ld+json" set:html={articleJson} />}
     <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
     {canonical && <meta property="og:url" content={canonical} />}
