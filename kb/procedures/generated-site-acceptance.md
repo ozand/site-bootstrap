@@ -137,6 +137,23 @@ result. A route returning HTTP 200 proves reachability only;
 it is not authentication or authorization evidence. Record optional checks as
 `pass`, `fail`, or `not_applicable` rather than silently treating absence as failure.
 
+### Keyboard and contrast smoke
+
+On the built homepage and one representative content page, use Tab and
+Shift+Tab to check order and visible focus. Activate a link with Enter and
+check its destination. Inspect accessible names in the browser accessibility
+panel. Check text contrast against the actual rendered background (at least
+4.5:1 for normal text), including interactive states in each shipped theme.
+Record route, theme, selector, observation, and expected behavior for failures;
+mark absent controls or themes not applicable. Lighthouse alone is not proof
+of keyboard usability or WCAG conformance.
+
+Starter reference (#102): Chrome on static `/` and `/blog/hello-world/`.
+Tab reached four and three named links respectively, with visible browser
+outlines. Observed link contrast on white: 4.74:1 (muted navigation) and
+19.80:1 (main text links). The OS dark preference left both pages light;
+no theme toggle or form controls were present on the tested routes.
+
 ## Rollback / recovery
 
 Use the last known-good commit/image, restore the prior lockfile/configuration, and
