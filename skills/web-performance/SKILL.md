@@ -35,6 +35,18 @@ Expert knowledge on optimizing web performance, focusing on Core Web Vitals (CWV
 | Best Practices | >= 95 |
 | SEO | >= 95 |
 
+### Reproduce a mobile baseline (on demand)
+
+1. Scaffold a disposable site, run `npm ci` and `npm run build`, then serve `dist/` on loopback (e.g. `python -m http.server 48100 --bind 127.0.0.1 --directory dist`). Do not use the dev server.
+2. Pin the Chrome build and set `CHROME_PATH` to its executable. For each route (`/` and `/blog/hello-world/` in the starter), run the following command three times with distinct JSON paths and without reusing a Chrome profile:
+
+   ```bash
+   npx --yes lighthouse@13.8.0 http://127.0.0.1:48100/ --only-categories=performance --chrome-flags='--headless' --output=json --output-path=home-1.json
+   ```
+
+3. Keep mobile defaults fixed: 412×823, DPR 1.75, simulated 150 ms RTT, 1638.4 Kbps, 4× CPU slowdown and storage reset enabled. Check these settings and the destination URL in each report. Record median and min–max of LCP, CLS and TBT, plus transferred bytes by resource type (`resource-summary`). Stop the local server when finished.
+4. Identify the largest observed cost and change one factor at a time. Loopback data is laboratory evidence, not real-user performance. TBT is a lab measure of blocking, not field INP.
+
 ### 4.2. Resource Budgets
 | Resource | Limit (Compressed) |
 |----------|-------------------|
