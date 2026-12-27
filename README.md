@@ -8,7 +8,7 @@ Every site created from this repo follows the same architecture:
 - **Editing:** GitHub/local file edits, with an optional local Keystatic profile; the public static artifact has no editor UI
 - **Data:** database-less. Git is the single source of truth — all content lives as Markdown/Markdoc files in the repo
 - **Operation:** designed to be built, maintained, and content-managed by AI agents working alongside humans
-- **Hosting:** Vercel, Netlify, Cloudflare, or a plain VPS (Node adapter + Docker configs included)
+- **Hosting:** [Coolify on a VPS — setup and deployment guide (Russian)](hosting/coolify/README.md), Vercel, Netlify, or Cloudflare.
 
 ## Repository layout
 
@@ -23,9 +23,6 @@ Every site created from this repo follows the same architecture:
 | `docs/architecture/` | Architecture Decision Records |
 | `hosting/vercel/`, `hosting/vps/` | Deployment configs per platform |
 | `kb/` | Knowledge base: portable lessons learned across sites |
-
-For VPS setup, GitHub auto-deploy, public release verification, and rollback,
-see the [Coolify deployment guide](hosting/coolify/README.md) (Russian).
 
 ## Quick start
 
