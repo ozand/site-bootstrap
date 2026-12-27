@@ -29,9 +29,12 @@ Provider-specific hosting does not imply a supported hosted Keystatic editor. Ke
 ## VPS
 
 Целевая архитектура публикует на VPS только проверенный статический релиз:
-Nginx обслуживает `releases/<release-id>/current`, без публичного Node/SSR,
-Keystatic или базы данных. Сборка выполняется отдельно на локальном Docker/CI
-host после `npm ci`, `npm run verify` и `npm run build`.
+Nginx обслуживает `current`, который указывает на `releases/<release-id>/`.
+Публичный хост отдаёт статические файлы. Сборка выполняется отдельно на
+локальном Docker/CI host после `npm ci`, `npm run verify` и `npm run build`.
+
+[Инструкция по Coolify](../../hosting/coolify/README.md) описывает установку
+на VPS, автодеплой из GitHub, проверку публичного сайта и откат.
 
 Готовые VPS-файлы в `hosting/vps/` — исторический Node/Docker baseline и
 implementation reference для follow-up issues; они не являются разрешением

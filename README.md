@@ -24,6 +24,9 @@ Every site created from this repo follows the same architecture:
 | `hosting/vercel/`, `hosting/vps/` | Deployment configs per platform |
 | `kb/` | Knowledge base: portable lessons learned across sites |
 
+For VPS setup, GitHub auto-deploy, public release verification, and rollback,
+see the [Coolify deployment guide](hosting/coolify/README.md) (Russian).
+
 ## Quick start
 
 Requires Node.js ≥22.12.0, npm ≥9.6.5, and Git.
