@@ -134,6 +134,7 @@ publishing, health, and rollback results separate; do not infer one from another
 
 ## Related implementation contracts
 
+- [Coolify deployment runbook](../../hosting/coolify/README.md)
 - [Static build pipeline](../../hosting/static-build/README.md)
 - [Static publisher](../../hosting/vps/README.md)
 - [Static Nginx profile](../../hosting/vps/nginx-static.conf)
