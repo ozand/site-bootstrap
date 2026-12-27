@@ -54,6 +54,10 @@ Validate with `npx @google/design.md lint DESIGN.md` (on-demand, not a project d
 
 ## 6. Hosting
 
+When deploying this site on a VPS with Coolify, follow the
+[Coolify deployment guide](https://github.com/ozand/site-bootstrap/blob/main/hosting/coolify/README.md)
+for setup, GitHub auto-deploy, public release verification, and rollback.
+
 The public build profile uses Astro `output: 'static'` and emits files under
 `dist/` for Nginx/CDN publication. The public artifact does not include a Node
 server runtime or the Keystatic editor surface. The public static config also
